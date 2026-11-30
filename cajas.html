@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Efectos de cajas · Apuntes CSS3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/sitio.js" defer></script>
+  <script src="js/comprobaciones.js" defer></script>
+  <script src="js/editor.js" defer></script>
+</head>
+<body data-tema="cajas">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera-sitio">
+    <a class="marca" href="index.html"><span class="marca__logo" aria-hidden="true">{ }</span> Apuntes CSS3</a>
+    <nav class="navegacion" aria-label="Temas" data-navegacion></nav>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <header class="portada-tema">
+      <p class="portada-tema__numero">Tema 3</p>
+      <h1>Efectos de cajas</h1>
+      <p class="entradilla">
+        Esquinas redondeadas, sombras, transparencias y degradados. Antes de CSS3
+        todo esto se hacía con imágenes; ahora son unas pocas líneas de código.
+      </p>
+      <nav class="indice" aria-label="En esta página">
+        <ol>
+          <li><a href="#bordes">border-radius</a></li>
+          <li><a href="#sombras">box-shadow</a></li>
+          <li><a href="#transparencia">Transparencias</a></li>
+          <li><a href="#degradados">Degradados</a></li>
+          <li><a href="#fondos">Fondos múltiples y box-sizing</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <section class="seccion" id="bordes">
+      <h2>Esquinas redondeadas: border-radius</h2>
+      <pre class="codigo"><code>border-radius: 12px;                 /* las 4 esquinas iguales */
+border-radius: 10px 30px;            /* sup-izq e inf-der | sup-der e inf-izq */
+border-radius: 10px 20px 30px 40px;  /* sup-izq, sup-der, inf-der, inf-izq (reloj) */
+border-radius: 50%;                  /* círculo (si la caja es cuadrada) */
+border-top-left-radius: 20px;        /* una sola esquina */</code></pre>
+      <div class="playground" data-altura="260">
+        <script type="text/plain" data-lang="html">
+          <div class="formas">
+            <div class="forma suave">12px</div>
+            <div class="forma pildora">píldora</div>
+            <div class="forma circulo">50%</div>
+            <div class="forma hoja">hoja</div>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .formas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+          }
+
+          .forma {
+            display: grid;
+            place-items: center;
+            width: 110px;
+            height: 110px;
+            background: #c8126f;
+            color: white;
+          }
+
+          .suave   { border-radius: 12px; }
+          .pildora { border-radius: 999px; width: 180px; height: 60px; }
+          .circulo { border-radius: 50%; }
+          .hoja    { border-radius: 0 60px 0 60px; }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="sombras">
+      <h2>Sombras de caja: box-shadow</h2>
+      <pre class="codigo"><code>box-shadow: [inset] x y desenfoque expansión color;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);</code></pre>
+      <ul>
+        <li><strong>expansión</strong> (spread, opcional): agranda o encoge la sombra.</li>
+        <li><strong>inset</strong> (opcional): la sombra va hacia dentro de la caja.</li>
+        <li>Igual que en el texto, se pueden poner varias separadas por comas.</li>
+      </ul>
+      <div class="playground" data-altura="280">
+        <script type="text/plain" data-lang="html">
+          <div class="cajas">
+            <div class="caja nivel-1">Nivel 1</div>
+            <div class="caja nivel-2">Nivel 2</div>
+            <div class="caja nivel-3">Nivel 3</div>
+            <div class="caja dura">Dura</div>
+            <div class="caja hundida">inset</div>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          body {
+            background: #fff3c4;
+          }
+
+          .cajas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 10px;
+          }
+
+          .caja {
+            display: grid;
+            place-items: center;
+            width: 110px;
+            height: 90px;
+            border-radius: 12px;
+            background: white;
+          }
+
+          .nivel-1 { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
+          .nivel-2 { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+          .nivel-3 { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); }
+          .dura    { box-shadow: 6px 6px 0 #c8126f; }
+          .hundida { box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.3); }
+        </script>
+      </div>
+      <div class="aviso aviso--maker">
+        <p>
+          <strong>Con CSS3 Maker:</strong> en <a href="https://www.css3maker.com/" target="_blank" rel="noopener">CSS3 Maker</a>
+          prueba <em>Border Radius</em> y <em>Box Shadow</em>. Pega el código que te dé en una de las cajas de arriba.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion" id="transparencia">
+      <h2>Transparencias: rgba() frente a opacity</h2>
+      <div class="tabla-envoltorio">
+        <table class="tabla">
+          <thead><tr><th></th><th><code>rgba()</code> / <code>hsla()</code></th><th><code>opacity</code></th></tr></thead>
+          <tbody>
+            <tr><td>¿Qué hace transparente?</td><td>Solo ese color (fondo, borde, texto…)</td><td>El elemento entero, con su contenido</td></tr>
+            <tr><td>Valores</td><td>Último número de 0 a 1: <code>rgba(0, 0, 0, 0.5)</code></td><td>De 0 (invisible) a 1 (opaco)</td></tr>
+            <tr><td>Cuándo usarlo</td><td>Velos sobre imágenes, fondos suaves</td><td>Hacer aparecer o desaparecer algo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="playground" data-altura="240">
+        <script type="text/plain" data-lang="html">
+          <div class="foto">
+            <p class="con-rgba">Fondo con rgba: el texto se lee bien</p>
+            <p class="con-opacity">Con opacity: el texto también se vuelve transparente</p>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .foto {
+            padding: 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff9a62, #c8126f);
+          }
+
+          p {
+            padding: 14px;
+            color: white;
+            font-weight: bold;
+          }
+
+          .con-rgba {
+            background: rgba(0, 0, 0, 0.5);
+          }
+
+          .con-opacity {
+            background: black;
+            opacity: 0.5;
+          }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="degradados">
+      <h2>Degradados</h2>
+      <p>Los degradados son <strong>imágenes</strong> que genera el navegador, por eso van en <code>background</code> o <code>background-image</code>.</p>
+      <pre class="codigo"><code>background: linear-gradient(dirección, color1, color2, …);
+background: linear-gradient(to right, #ff6a3d, #6c2bd9);
+background: linear-gradient(45deg, red 0%, yellow 50%, green 100%);
+
+background: radial-gradient(circle, white, #c8126f);
+background: repeating-linear-gradient(45deg, #eee 0 10px, #ddd 10px 20px);</code></pre>
+      <div class="playground" data-altura="280">
+        <script type="text/plain" data-lang="html">
+          <div class="muestras">
+            <div class="muestra lineal">lineal</div>
+            <div class="muestra angulo">45deg</div>
+            <div class="muestra radial">radial</div>
+            <div class="muestra rayas">rayas</div>
+            <div class="muestra paradas">paradas</div>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .muestras {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+          }
+
+          .muestra {
+            display: grid;
+            place-items: center;
+            height: 100px;
+            border-radius: 12px;
+            font-weight: bold;
+          }
+
+          .lineal  { background: linear-gradient(to right, #ff6a3d, #6c2bd9); color: white; }
+          .angulo  { background: linear-gradient(45deg, #fceabb, #f8b500); }
+          .radial  { background: radial-gradient(circle, white, #c8126f); }
+          .rayas   { background: repeating-linear-gradient(45deg, #eee 0 10px, #ccc 10px 20px); }
+          .paradas { background: linear-gradient(to bottom, #c8126f 50%, #ffcf3d 50%); color: white; }
+        </script>
+      </div>
+      <div class="aviso aviso--maker">
+        <p>
+          <strong>Con CSS3 Maker:</strong> el generador de <em>Gradient</em> te deja añadir colores y
+          moverlos. Fíjate en los porcentajes: indican dónde empieza cada color.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion" id="fondos">
+      <h2>Fondos múltiples y box-sizing</h2>
+      <h3>Varios fondos a la vez</h3>
+      <p>Se separan con comas. <strong>El primero queda encima.</strong> Es muy útil para poner un velo de color sobre una imagen.</p>
+      <pre class="codigo"><code>background:
+  linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),  /* velo oscuro */
+  url("foto.jpg") center / cover no-repeat;                  /* imagen debajo */</code></pre>
+      <p><code>background-size: cover</code> llena toda la caja (puede recortar) y <code>contain</code> muestra la imagen entera (puede dejar huecos).</p>
+
+      <h3>box-sizing: border-box</h3>
+      <p>
+        Por defecto, <code>width</code> no incluye el <code>padding</code> ni el borde: una caja de
+        200px con 20px de padding mide en realidad 240px. Con <code>border-box</code> mide 200px y
+        punto. Por eso muchas hojas de estilo empiezan así:
+      </p>
+      <pre class="codigo"><code>*, *::before, *::after {
+  box-sizing: border-box;
+}</code></pre>
+      <div class="playground" data-altura="220">
+        <script type="text/plain" data-lang="html">
+          <div class="caja content">content-box (mide más de 200px)</div>
+          <div class="caja border">border-box (mide 200px)</div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .caja {
+            width: 200px;
+            padding: 20px;
+            margin-bottom: 12px;
+            border: 6px solid #c8126f;
+            background: #ffe0f0;
+          }
+
+          .content { box-sizing: content-box; }
+          .border  { box-sizing: border-box; }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion seccion--ejercicios" id="ejercicios">
+      <h2>Ejercicios</h2>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">1</span>
+          <h3>Tarjeta de perfil redondeada</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>Redondea las esquinas de la <code>.tarjeta</code> con <strong>16px</strong> y convierte el <code>.avatar</code> en un <strong>círculo</strong>.</p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>Para el círculo, el radio es la mitad de la caja: en porcentaje.</p>
+        </details>
+        <div class="playground" data-ejercicio="cj-1" data-altura="260">
+          <script type="text/plain" data-lang="html">
+            <div class="tarjeta">
+              <div class="avatar">🧑‍💻</div>
+              <h2>Alex Martín</h2>
+              <p>Desarrollo web</p>
+            </div>
+          </script>
+          <script type="text/plain" data-lang="css">
+            body {
+              background: #fff3c4;
+            }
+
+            .tarjeta {
+              width: 220px;
+              padding: 20px;
+              background: white;
+              text-align: center;
+            }
+
+            .avatar {
+              display: grid;
+              place-items: center;
+              width: 90px;
+              height: 90px;
+              margin: 0 auto;
+              background: #c8126f;
+              font-size: 2.5rem;
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            body {
+              background: #fff3c4;
+            }
+
+            .tarjeta {
+              width: 220px;
+              padding: 20px;
+              background: white;
+              text-align: center;
+              border-radius: 16px;
+            }
+
+            .avatar {
+              display: grid;
+              place-items: center;
+              width: 90px;
+              height: 90px;
+              margin: 0 auto;
+              background: #c8126f;
+              font-size: 2.5rem;
+              border-radius: 50%;
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">2</span>
+          <h3>Sombra exterior e interior</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>Añade una <strong>sombra exterior</strong> suave a la <code>.tarjeta</code> y una <strong>sombra interior</strong> al <code>.campo</code> de texto.</p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>La sombra interior lleva la palabra <code>inset</code> al principio.</p>
+        </details>
+        <div class="playground" data-ejercicio="cj-2" data-altura="240">
+          <script type="text/plain" data-lang="html">
+            <form class="tarjeta">
+              <label for="correo">Correo electrónico</label>
+              <input class="campo" id="correo" type="email" placeholder="nombre@ejemplo.com">
+            </form>
+          </script>
+          <script type="text/plain" data-lang="css">
+            body {
+              background: #fff3c4;
+            }
+
+            .tarjeta {
+              display: grid;
+              gap: 8px;
+              width: 280px;
+              padding: 24px;
+              border-radius: 14px;
+              background: white;
+            }
+
+            .campo {
+              padding: 10px;
+              border: 1px solid #ccc;
+              border-radius: 8px;
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            body {
+              background: #fff3c4;
+            }
+
+            .tarjeta {
+              display: grid;
+              gap: 8px;
+              width: 280px;
+              padding: 24px;
+              border-radius: 14px;
+              background: white;
+              box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            }
+
+            .campo {
+              padding: 10px;
+              border: 1px solid #ccc;
+              border-radius: 8px;
+              box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">3</span>
+          <h3>Cabecera con degradado y velo</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          Pon un <strong>degradado lineal</strong> de fondo en la <code>.cabecera</code>. Después, haz que
+          el fondo del <code>.velo</code> sea negro <strong>semitransparente</strong> sin que el texto pierda opacidad.
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p><code>linear-gradient(…)</code> para la cabecera y <code>rgba(0, 0, 0, 0.4)</code> para el velo. ¡No uses <code>opacity</code>!</p>
+        </details>
+        <div class="playground" data-ejercicio="cj-3" data-altura="240">
+          <script type="text/plain" data-lang="html">
+            <header class="cabecera">
+              <div class="velo">
+                <h1>Semana de la web accesible</h1>
+              </div>
+            </header>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .cabecera {
+              padding: 40px 20px;
+              border-radius: 14px;
+              background: #c8126f;
+            }
+
+            .velo {
+              padding: 20px;
+              border-radius: 10px;
+              background: black;
+              color: white;
+              text-align: center;
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            .cabecera {
+              padding: 40px 20px;
+              border-radius: 14px;
+              background: linear-gradient(135deg, #ff6a3d, #c8126f);
+            }
+
+            .velo {
+              padding: 20px;
+              border-radius: 10px;
+              background: rgba(0, 0, 0, 0.4);
+              color: white;
+              text-align: center;
+            }
+          </script>
+        </div>
+      </article>
+    </section>
+
+    <nav class="paginacion" aria-label="Temas anterior y siguiente" data-paginacion></nav>
+  </main>
+
+  <footer class="pie">
+    Apuntes interactivos de Lenguaje de Marcas · Tema 3: Efectos de cajas
+  </footer>
+</body>
+</html>

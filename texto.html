@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Efectos de texto · Apuntes CSS3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/sitio.js" defer></script>
+  <script src="js/comprobaciones.js" defer></script>
+  <script src="js/editor.js" defer></script>
+</head>
+<body data-tema="texto">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera-sitio">
+    <a class="marca" href="index.html"><span class="marca__logo" aria-hidden="true">{ }</span> Apuntes CSS3</a>
+    <nav class="navegacion" aria-label="Temas" data-navegacion></nav>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <header class="portada-tema">
+      <p class="portada-tema__numero">Tema 2</p>
+      <h1>Efectos de texto</h1>
+      <p class="entradilla">
+        CSS3 trajo sombras para el texto, fuentes descargables, columnas como en un
+        periódico y control sobre el texto que no cabe. Vamos a verlo.
+      </p>
+      <nav class="indice" aria-label="En esta página">
+        <ol>
+          <li><a href="#sombras">text-shadow</a></li>
+          <li><a href="#fuentes">Fuentes web</a></li>
+          <li><a href="#desbordamiento">Texto que no cabe</a></li>
+          <li><a href="#columnas">Columnas</a></li>
+          <li><a href="#extra">Más efectos</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <section class="seccion" id="sombras">
+      <h2>Sombras de texto: text-shadow</h2>
+      <pre class="codigo"><code>text-shadow: desplazamiento-x desplazamiento-y desenfoque color;
+text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);</code></pre>
+      <ul>
+        <li><strong>x</strong>: positivo hacia la derecha, negativo hacia la izquierda.</li>
+        <li><strong>y</strong>: positivo hacia abajo, negativo hacia arriba.</li>
+        <li><strong>desenfoque</strong> (opcional): cuanto más grande, más difuminada.</li>
+        <li>Puedes poner <strong>varias sombras separadas por comas</strong>. La primera queda encima.</li>
+      </ul>
+      <div class="playground" data-altura="300">
+        <script type="text/plain" data-lang="html">
+          <p class="simple">Sombra simple</p>
+          <p class="relieve">Letra en relieve</p>
+          <p class="neon">NEÓN</p>
+          <p class="contorno">Contorno</p>
+        </script>
+        <script type="text/plain" data-lang="css">
+          p {
+            margin: 10px 0;
+            font-size: 2rem;
+            font-weight: bold;
+          }
+
+          .simple {
+            text-shadow: 3px 3px 4px rgba(0, 0, 0, 0.4);
+          }
+
+          .relieve {
+            color: #ddd;
+            text-shadow: 1px 1px 0 #999, 2px 2px 0 #777, 3px 3px 0 #555;
+          }
+
+          .neon {
+            padding: 10px;
+            background: #1f1d2b;
+            color: #fff;
+            text-shadow: 0 0 5px #ff4fa3, 0 0 15px #ff4fa3, 0 0 30px #ff4fa3;
+          }
+
+          .contorno {
+            color: white;
+            text-shadow: -2px 0 #c8126f, 2px 0 #c8126f, 0 -2px #c8126f, 0 2px #c8126f;
+          }
+        </script>
+      </div>
+      <div class="aviso aviso--maker">
+        <p>
+          <strong>Con CSS3 Maker:</strong> abre <a href="https://www.css3maker.com/" target="_blank" rel="noopener">CSS3 Maker</a>,
+          elige <em>Text Shadow</em>, mueve los controles y pega el resultado en la regla <code>.simple</code>.
+        </p>
+      </div>
+      <div class="aviso aviso--a11y">
+        <p>Las sombras pueden empeorar la lectura. Úsalas con moderación y comprueba que el contraste entre texto y fondo sigue siendo bueno.</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="fuentes">
+      <h2>Fuentes web</h2>
+      <p>Antes solo podíamos usar las fuentes instaladas en el ordenador de quien visita la web. Ahora podemos descargarlas.</p>
+
+      <h3>Opción 1: Google Fonts</h3>
+      <p>Eliges la fuente en <a href="https://fonts.google.com" target="_blank" rel="noopener">fonts.google.com</a> y te da un <code>&lt;link&gt;</code> para el HTML o un <code>@import</code> para el CSS (siempre al principio del archivo).</p>
+
+      <h3>Opción 2: @font-face con tus propios archivos</h3>
+      <pre class="codigo"><code>@font-face {
+  font-family: "MiFuente";              /* el nombre que tú elijas */
+  src: url("fuentes/mifuente.woff2") format("woff2");
+  font-weight: normal;
+  font-display: swap;                   /* muestra texto mientras carga */
+}
+
+h1 {
+  font-family: "MiFuente", sans-serif;  /* siempre con fuente de respaldo */
+}</code></pre>
+
+      <div class="playground" data-altura="220">
+        <script type="text/plain" data-lang="html">
+          <h1>Me encanta CSS3</h1>
+          <p>Prueba a cambiar «Pacifico» por «Bungee», «Lobster» o «Press Start 2P».</p>
+        </script>
+        <script type="text/plain" data-lang="css">
+          @import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Bungee&family=Lobster&family=Press+Start+2P&display=swap");
+
+          h1 {
+            font-family: "Pacifico", cursive;
+            font-size: 3rem;
+            color: #c8126f;
+          }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="desbordamiento">
+      <h2>Texto que no cabe</h2>
+      <h3>Puntos suspensivos: text-overflow</h3>
+      <p>
+        Para cortar una línea con «…» se necesitan <strong>tres propiedades juntas</strong>:
+        <code>white-space: nowrap</code> (todo en una línea), <code>overflow: hidden</code>
+        (esconder lo que sobra) y <code>text-overflow: ellipsis</code> (poner los puntos).
+      </p>
+      <h3>Palabras muy largas: overflow-wrap</h3>
+      <p>Una URL o palabra larguísima puede salirse de su caja. <code>overflow-wrap: break-word</code> la parte cuando no cabe.</p>
+      <div class="playground" data-altura="260">
+        <script type="text/plain" data-lang="html">
+          <p class="caja cortada">Este título es tan largo que no cabe en una sola línea de la tarjeta</p>
+          <p class="caja partida">Visita https://www.ejemplo-de-direccion-larguisima-que-se-sale.com/apuntes</p>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .caja {
+            width: 260px;
+            padding: 10px;
+            border: 2px solid #c8126f;
+          }
+
+          .cortada {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          .partida {
+            overflow-wrap: break-word;
+          }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="columnas">
+      <h2>Texto en columnas</h2>
+      <div class="tabla-envoltorio">
+        <table class="tabla">
+          <thead><tr><th>Propiedad</th><th>Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><td><code>column-count</code></td><td>Número de columnas.</td></tr>
+            <tr><td><code>column-width</code></td><td>Ancho mínimo de cada columna (el navegador decide cuántas caben).</td></tr>
+            <tr><td><code>column-gap</code></td><td>Separación entre columnas.</td></tr>
+            <tr><td><code>column-rule</code></td><td>Línea entre columnas. Igual que <code>border</code>: <code>1px solid gray</code>.</td></tr>
+            <tr><td><code>column-span: all</code></td><td>Un elemento (por ejemplo, un título) ocupa todas las columnas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="playground" data-altura="300">
+        <script type="text/plain" data-lang="html">
+          <div class="periodico">
+            <h2>Noticia del día</h2>
+            <p>El alumnado de DAW ha descubierto que CSS3 permite maquetar texto en columnas sin usar tablas ni floats. La noticia ha corrido como la pólvora por los pasillos del instituto.</p>
+            <p>Fuentes cercanas aseguran que el siguiente paso será dominar las transformaciones y las animaciones antes del examen.</p>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .periodico {
+            column-count: 3;
+            column-gap: 30px;
+            column-rule: 1px dashed #c8126f;
+            text-align: justify;
+          }
+
+          .periodico h2 {
+            column-span: all;
+            margin-top: 0;
+          }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="extra">
+      <h2>Más efectos de texto</h2>
+      <ul>
+        <li><code>letter-spacing</code>: espacio entre letras.</li>
+        <li><code>text-transform: uppercase | lowercase | capitalize</code>: mayúsculas y minúsculas.</li>
+        <li><code>writing-mode: vertical-rl</code>: texto en vertical.</li>
+        <li><strong>Texto con degradado</strong>: fondo con degradado + <code>background-clip: text</code> + color transparente.</li>
+      </ul>
+      <div class="playground" data-altura="260">
+        <script type="text/plain" data-lang="html">
+          <p class="espaciado">espaciado</p>
+          <p class="degradado">Degradado</p>
+          <p class="vertical">Vertical</p>
+        </script>
+        <script type="text/plain" data-lang="css">
+          p {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 8px 0;
+          }
+
+          .espaciado {
+            letter-spacing: 8px;
+            text-transform: uppercase;
+          }
+
+          .degradado {
+            background: linear-gradient(90deg, #ff6a3d, #c8126f, #6c2bd9);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+          }
+
+          .vertical {
+            writing-mode: vertical-rl;
+            height: 160px;
+          }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion seccion--ejercicios" id="ejercicios">
+      <h2>Ejercicios</h2>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">1</span>
+          <h3>Cartel de neón</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>Dale al <code>h1</code> un efecto neón con <strong>al menos dos sombras</strong> de texto (separadas por coma).</p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>Sin desplazamiento y con mucho desenfoque: <code>0 0 10px color, 0 0 25px color</code>.</p>
+        </details>
+        <div class="playground" data-ejercicio="tx-1" data-altura="200">
+          <script type="text/plain" data-lang="html">
+            <h1>ABIERTO</h1>
+          </script>
+          <script type="text/plain" data-lang="css">
+            body {
+              background: #1f1d2b;
+            }
+
+            h1 {
+              color: white;
+              font-size: 4rem;
+              text-align: center;
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            body {
+              background: #1f1d2b;
+            }
+
+            h1 {
+              color: white;
+              font-size: 4rem;
+              text-align: center;
+              text-shadow: 0 0 8px #3df5ff, 0 0 20px #3df5ff, 0 0 40px #0aa;
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">2</span>
+          <h3>Resumen con puntos suspensivos</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>El párrafo <code>.resumen</code> debe ocupar <strong>una sola línea</strong> y terminar en «…» cuando no quepa.</p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>Son tres propiedades. Repasa el apartado «Texto que no cabe».</p>
+        </details>
+        <div class="playground" data-ejercicio="tx-2" data-altura="200">
+          <script type="text/plain" data-lang="html">
+            <article class="noticia">
+              <h2>Nuevo curso de CSS3</h2>
+              <p class="resumen">Aprende a crear efectos de texto, sombras, transformaciones, transiciones y animaciones paso a paso y con ejemplos.</p>
+            </article>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .noticia {
+              width: 280px;
+              padding: 16px;
+              border-radius: 10px;
+              background: #fff3c4;
+            }
+
+            .resumen {
+              /* Tu código aquí */
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            .noticia {
+              width: 280px;
+              padding: 16px;
+              border-radius: 10px;
+              background: #fff3c4;
+            }
+
+            .resumen {
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">3</span>
+          <h3>Artículo a dos columnas</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          Pon el <code>.articulo</code> en <strong>2 columnas</strong>, con <strong>2rem</strong> de
+          separación y una <strong>línea separadora</strong> entre ellas.
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p><code>column-count</code>, <code>column-gap</code> y <code>column-rule</code>.</p>
+        </details>
+        <div class="playground" data-ejercicio="tx-3" data-altura="260">
+          <script type="text/plain" data-lang="html">
+            <div class="articulo">
+              <p>La accesibilidad web consiste en que cualquier persona pueda usar una página, tenga o no una discapacidad. Para conseguirlo hay que cuidar el contraste, el tamaño del texto y la navegación con teclado.</p>
+              <p>Las hojas de estilo nos ayudan mucho: con media queries podemos respetar el modo oscuro o reducir las animaciones cuando la persona usuaria lo pide.</p>
+            </div>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .articulo {
+              /* Tu código aquí */
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            .articulo {
+              column-count: 2;
+              column-gap: 2rem;
+              column-rule: 2px solid #c8126f;
+            }
+          </script>
+        </div>
+      </article>
+    </section>
+
+    <nav class="paginacion" aria-label="Temas anterior y siguiente" data-paginacion></nav>
+  </main>
+
+  <footer class="pie">
+    Apuntes interactivos de Lenguaje de Marcas · Tema 2: Efectos de texto
+  </footer>
+</body>
+</html>

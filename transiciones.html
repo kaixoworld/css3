@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transiciones · Apuntes CSS3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/sitio.js" defer></script>
+  <script src="js/comprobaciones.js" defer></script>
+  <script src="js/editor.js" defer></script>
+</head>
+<body data-tema="transiciones">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera-sitio">
+    <a class="marca" href="index.html"><span class="marca__logo" aria-hidden="true">{ }</span> Apuntes CSS3</a>
+    <nav class="navegacion" aria-label="Temas" data-navegacion></nav>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <header class="portada-tema">
+      <p class="portada-tema__numero">Tema 5</p>
+      <h1>Transiciones</h1>
+      <p class="entradilla">
+        Sin transición, un cambio de estilo es instantáneo: ¡zas! Con
+        <code>transition</code> el navegador calcula los pasos intermedios y el cambio
+        se ve <strong>suave</strong>. Necesitamos dos estados: el normal y otro (<code>:hover</code>,
+        <code>:focus</code>, una clase…).
+      </p>
+      <nav class="indice" aria-label="En esta página">
+        <ol>
+          <li><a href="#primera">Tu primera transición</a></li>
+          <li><a href="#propiedades">Propiedades</a></li>
+          <li><a href="#tiempo">Funciones de tiempo</a></li>
+          <li><a href="#animables">¿Qué se puede animar?</a></li>
+          <li><a href="#accesibilidad">Accesibilidad</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <section class="seccion" id="primera">
+      <h2>Tu primera transición</h2>
+      <p>Compara los dos botones. Lo único que cambia es la línea <code>transition</code>.</p>
+      <div class="playground" data-altura="200">
+        <script type="text/plain" data-lang="html">
+          <button class="boton sin">Sin transición</button>
+          <button class="boton con">Con transición</button>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .boton {
+            margin: 30px 10px;
+            padding: 14px 24px;
+            border: 0;
+            border-radius: 10px;
+            background: #a64b00;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+          }
+
+          .boton:hover {
+            background: #1f1d2b;
+            transform: translateY(-6px);
+          }
+
+          .con {
+            transition: background 0.4s, transform 0.4s;
+          }
+        </script>
+      </div>
+      <div class="aviso aviso--idea">
+        <p>
+          La <code>transition</code> se escribe en el <strong>estado normal</strong>, no en el <code>:hover</code>.
+          Así funciona al entrar <em>y</em> al salir.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion" id="propiedades">
+      <h2>Las cuatro propiedades</h2>
+      <div class="tabla-envoltorio">
+        <table class="tabla">
+          <thead><tr><th>Propiedad</th><th>Qué indica</th><th>Ejemplo</th></tr></thead>
+          <tbody>
+            <tr><td><code>transition-property</code></td><td>Qué propiedad cambia suavemente (<code>all</code> = todas).</td><td><code>background</code></td></tr>
+            <tr><td><code>transition-duration</code></td><td>Cuánto dura. <strong>Obligatoria</strong> (por defecto es 0s).</td><td><code>0.3s</code>, <code>300ms</code></td></tr>
+            <tr><td><code>transition-timing-function</code></td><td>Cómo acelera (ritmo).</td><td><code>ease-in-out</code></td></tr>
+            <tr><td><code>transition-delay</code></td><td>Cuánto espera antes de empezar.</td><td><code>0.2s</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Normalmente se usa la forma abreviada. El primer tiempo es la duración y el segundo, el retardo:</p>
+      <pre class="codigo"><code>transition: propiedad duración función retardo;
+transition: transform 0.5s ease-in-out 0.2s;
+
+/* Varias propiedades, separadas por comas */
+transition: background 0.3s, transform 0.5s ease-out;</code></pre>
+    </section>
+
+    <section class="seccion" id="tiempo">
+      <h2>Funciones de tiempo</h2>
+      <p>Pasa el ratón por la pista: todas las bolas tardan lo mismo (2s), pero cada una acelera de forma distinta.</p>
+      <div class="playground" data-altura="330">
+        <script type="text/plain" data-lang="html">
+          <div class="pista">
+            <div class="bola linear">linear</div>
+            <div class="bola ease">ease</div>
+            <div class="bola ease-in">ease-in</div>
+            <div class="bola ease-out">ease-out</div>
+            <div class="bola ease-in-out">ease-in-out</div>
+            <div class="bola rebote">cubic-bezier</div>
+            <div class="bola pasos">steps(5)</div>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .pista {
+            padding: 10px;
+            border-radius: 12px;
+            background: #fff3c4;
+          }
+
+          .bola {
+            width: 110px;
+            margin: 6px 0;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #a64b00;
+            color: white;
+            font-size: 0.8rem;
+            transition: transform 2s;
+          }
+
+          .pista:hover .bola {
+            transform: translateX(200px);
+          }
+
+          .linear      { transition-timing-function: linear; }
+          .ease        { transition-timing-function: ease; }
+          .ease-in     { transition-timing-function: ease-in; }
+          .ease-out    { transition-timing-function: ease-out; }
+          .ease-in-out { transition-timing-function: ease-in-out; }
+          .rebote      { transition-timing-function: cubic-bezier(0.68, -0.6, 0.32, 1.6); }
+          .pasos       { transition-timing-function: steps(5); }
+        </script>
+      </div>
+      <div class="tabla-envoltorio">
+        <table class="tabla">
+          <thead><tr><th>Función</th><th>Ritmo</th></tr></thead>
+          <tbody>
+            <tr><td><code>ease</code></td><td>Por defecto. Empieza rápido y frena al final.</td></tr>
+            <tr><td><code>linear</code></td><td>Velocidad constante, como un robot.</td></tr>
+            <tr><td><code>ease-in</code></td><td>Empieza despacio y acelera.</td></tr>
+            <tr><td><code>ease-out</code></td><td>Empieza rápido y frena. Ideal para cosas que aparecen.</td></tr>
+            <tr><td><code>ease-in-out</code></td><td>Despacio al principio y al final.</td></tr>
+            <tr><td><code>cubic-bezier(…)</code></td><td>Curva personalizada. Puede hacer efecto rebote.</td></tr>
+            <tr><td><code>steps(n)</code></td><td>A saltos, en n pasos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="aviso aviso--maker">
+        <p>
+          <strong>Con CSS3 Maker:</strong> el generador de <em>Transition</em> te deja elegir la
+          propiedad, la duración y la función de tiempo, y ver el efecto antes de copiarlo.
+          Para curvas <code>cubic-bezier</code> también es muy útil <a href="https://cubic-bezier.com" target="_blank" rel="noopener">cubic-bezier.com</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion" id="animables">
+      <h2>¿Qué se puede animar?</h2>
+      <p>Solo las propiedades con <strong>valores intermedios</strong>: colores, tamaños, posiciones, opacidad, sombras, <code>transform</code>…</p>
+      <ul>
+        <li>✅ <code>opacity</code>, <code>transform</code>, <code>background-color</code>, <code>width</code>, <code>box-shadow</code>, <code>border-radius</code>…</li>
+        <li>❌ <code>display</code> (no hay «medio <code>none</code>»), <code>font-family</code>…</li>
+        <li>💡 Para mostrar u ocultar con suavidad, combina <code>opacity</code> y <code>visibility</code> en vez de <code>display</code>.</li>
+        <li>🚀 <code>transform</code> y <code>opacity</code> son las más fluidas: el navegador las calcula sin recolocar la página.</li>
+      </ul>
+    </section>
+
+    <section class="seccion" id="accesibilidad">
+      <h2>Transiciones accesibles</h2>
+      <ul>
+        <li>Pon los mismos efectos en <code>:focus-visible</code> que en <code>:hover</code>: quien navega con teclado también debe verlos.</li>
+        <li>Duraciones cortas (entre 0.15s y 0.5s) para la interfaz. Si tarda mucho, la web parece lenta.</li>
+        <li>Respeta a quien pide menos movimiento con <code>prefers-reduced-motion</code> (ver tema 6).</li>
+      </ul>
+      <div class="playground" data-altura="200">
+        <script type="text/plain" data-lang="html">
+          <a class="enlace" href="#">Pasa el ratón o llega con Tab</a>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .enlace {
+            display: inline-block;
+            margin: 30px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            background: #fff3c4;
+            color: #1f1d2b;
+            transition: background 0.25s, color 0.25s;
+          }
+
+          .enlace:hover,
+          .enlace:focus-visible {
+            background: #a64b00;
+            color: white;
+          }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion seccion--ejercicios" id="ejercicios">
+      <h2>Ejercicios</h2>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">1</span>
+          <h3>Botón que cambia de color</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          Crea la regla <code>.boton:hover</code> para que cambie el <strong>color de fondo</strong>
+          y haz que el cambio dure <strong>0.3s</strong>.
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>La línea <code>transition: background 0.3s;</code> va en <code>.boton</code>, no en <code>.boton:hover</code>.</p>
+        </details>
+        <div class="playground" data-ejercicio="tr-1" data-altura="180">
+          <script type="text/plain" data-lang="html">
+            <button class="boton">Enviar</button>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .boton {
+              margin: 40px;
+              padding: 14px 28px;
+              border: 0;
+              border-radius: 10px;
+              background: #a64b00;
+              color: white;
+              font-size: 1.1rem;
+              cursor: pointer;
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            .boton {
+              margin: 40px;
+              padding: 14px 28px;
+              border: 0;
+              border-radius: 10px;
+              background: #a64b00;
+              color: white;
+              font-size: 1.1rem;
+              cursor: pointer;
+              transition: background 0.3s;
+            }
+
+            .boton:hover {
+              background: #1f1d2b;
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">2</span>
+          <h3>Ritmo y retardo</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          La <code>.caja</code> ya gira al pasar el ratón por encima, pero de golpe. Añade una
+          transición de la duración que quieras, con función <strong>ease-in-out</strong> y
+          un <strong>retardo de 0.2s</strong>.
+        </p>
+        <div class="playground" data-ejercicio="tr-2" data-altura="220">
+          <script type="text/plain" data-lang="html">
+            <div class="caja">Gírame</div>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .caja {
+              display: grid;
+              place-items: center;
+              width: 120px;
+              height: 120px;
+              margin: 40px;
+              border-radius: 16px;
+              background: #a64b00;
+              color: white;
+            }
+
+            .caja:hover {
+              transform: rotate(180deg);
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            .caja {
+              display: grid;
+              place-items: center;
+              width: 120px;
+              height: 120px;
+              margin: 40px;
+              border-radius: 16px;
+              background: #a64b00;
+              color: white;
+              transition: transform 0.6s ease-in-out 0.2s;
+            }
+
+            .caja:hover {
+              transform: rotate(180deg);
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">3</span>
+          <h3>Barra de progreso</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          Al pasar el ratón por la <code>.pista</code>, la <code>.barra</code> debe llenarse hasta el
+          <strong>100%</strong> de ancho, con una transición de <strong>1s</strong> sobre <code>width</code>.
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>El selector que necesitas es <code>.pista:hover .barra</code> (la barra cuando su contenedor tiene el ratón encima).</p>
+        </details>
+        <div class="playground" data-ejercicio="tr-3" data-altura="180">
+          <script type="text/plain" data-lang="html">
+            <p>Pasa el ratón por la pista 👇</p>
+            <div class="pista">
+              <div class="barra"></div>
+            </div>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .pista {
+              height: 30px;
+              border-radius: 999px;
+              background: #fff3c4;
+              overflow: hidden;
+            }
+
+            .barra {
+              width: 10%;
+              height: 100%;
+              background: #a64b00;
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            .pista {
+              height: 30px;
+              border-radius: 999px;
+              background: #fff3c4;
+              overflow: hidden;
+            }
+
+            .barra {
+              width: 10%;
+              height: 100%;
+              background: #a64b00;
+              transition: width 1s;
+            }
+
+            .pista:hover .barra {
+              width: 100%;
+            }
+          </script>
+        </div>
+      </article>
+    </section>
+
+    <nav class="paginacion" aria-label="Temas anterior y siguiente" data-paginacion></nav>
+  </main>
+
+  <footer class="pie">
+    Apuntes interactivos de Lenguaje de Marcas · Tema 5: Transiciones
+  </footer>
+</body>
+</html>

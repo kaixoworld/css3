@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transformaciones · Apuntes CSS3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/sitio.js" defer></script>
+  <script src="js/comprobaciones.js" defer></script>
+  <script src="js/editor.js" defer></script>
+</head>
+<body data-tema="transformaciones">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera-sitio">
+    <a class="marca" href="index.html"><span class="marca__logo" aria-hidden="true">{ }</span> Apuntes CSS3</a>
+    <nav class="navegacion" aria-label="Temas" data-navegacion></nav>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <header class="portada-tema">
+      <p class="portada-tema__numero">Tema 4</p>
+      <h1>Transformaciones</h1>
+      <p class="entradilla">
+        Con <code>transform</code> podemos mover, girar, escalar e inclinar elementos.
+        Lo mejor: <strong>no mueve al resto de elementos</strong>. Para la página, el elemento
+        sigue ocupando su hueco original.
+      </p>
+      <nav class="indice" aria-label="En esta página">
+        <ol>
+          <li><a href="#funciones">Funciones 2D</a></li>
+          <li><a href="#combinar">Combinar</a></li>
+          <li><a href="#origen">transform-origin</a></li>
+          <li><a href="#tres-d">Transformaciones 3D</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <section class="seccion" id="funciones">
+      <h2>Funciones 2D</h2>
+      <div class="tabla-envoltorio">
+        <table class="tabla">
+          <thead><tr><th>Función</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+          <tbody>
+            <tr><td><code>translate(x, y)</code></td><td>Mueve. También <code>translateX()</code> y <code>translateY()</code>.</td><td><code>translate(20px, -10px)</code></td></tr>
+            <tr><td><code>rotate(ángulo)</code></td><td>Gira. Positivo: sentido de las agujas del reloj.</td><td><code>rotate(45deg)</code></td></tr>
+            <tr><td><code>scale(x, y)</code></td><td>Escala. 1 = igual, 2 = doble, 0.5 = mitad.</td><td><code>scale(1.5)</code></td></tr>
+            <tr><td><code>skew(x, y)</code></td><td>Inclina (deforma). También <code>skewX()</code> y <code>skewY()</code>.</td><td><code>skewX(20deg)</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Cambia los valores de cada caja. El cuadro discontinuo marca dónde estaba la caja sin transformar.</p>
+      <div class="playground" data-altura="300">
+        <script type="text/plain" data-lang="html">
+          <div class="rejilla">
+            <div class="hueco"><div class="caja mover">translate</div></div>
+            <div class="hueco"><div class="caja girar">rotate</div></div>
+            <div class="hueco"><div class="caja escalar">scale</div></div>
+            <div class="hueco"><div class="caja inclinar">skew</div></div>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .rejilla {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 110px);
+            gap: 40px;
+            padding: 30px;
+          }
+
+          .hueco {
+            width: 100px;
+            height: 100px;
+            outline: 2px dashed #ccc;
+          }
+
+          .caja {
+            display: grid;
+            place-items: center;
+            width: 100px;
+            height: 100px;
+            background: #c8126f;
+            color: white;
+            opacity: 0.9;
+          }
+
+          .mover    { transform: translate(20px, 20px); }
+          .girar    { transform: rotate(30deg); }
+          .escalar  { transform: scale(0.7); }
+          .inclinar { transform: skewX(20deg); }
+        </script>
+      </div>
+      <div class="aviso aviso--idea">
+        <p>Unidades de ángulo: <code>deg</code> (grados, 360 = vuelta) y <code>turn</code> (vueltas: <code>0.5turn</code> = 180°).</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="combinar">
+      <h2>Combinar transformaciones</h2>
+      <p>
+        Se escriben <strong>en la misma propiedad</strong>, separadas por espacios. Si escribes
+        <code>transform</code> dos veces, la segunda borra la primera.
+      </p>
+      <p><strong>El orden importa:</strong> no es lo mismo «muévete y luego gira» que «gira y luego muévete».</p>
+      <div class="playground" data-altura="260">
+        <script type="text/plain" data-lang="html">
+          <div class="pista">
+            <div class="caja a">1º mover, 2º girar</div>
+          </div>
+          <div class="pista">
+            <div class="caja b">1º girar, 2º mover</div>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .pista {
+            height: 100px;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #ccc;
+          }
+
+          .caja {
+            width: 120px;
+            padding: 10px;
+            background: #c8126f;
+            color: white;
+            font-size: 0.85rem;
+          }
+
+          .a { transform: translateX(150px) rotate(20deg); }
+          .b { transform: rotate(20deg) translateX(150px); }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="origen">
+      <h2>El punto de giro: transform-origin</h2>
+      <p>
+        Por defecto todo gira y escala desde el <strong>centro</strong>. Con
+        <code>transform-origin</code> lo cambiamos: <code>top left</code>, <code>bottom right</code>,
+        <code>50% 100%</code>…
+      </p>
+      <div class="playground" data-altura="260">
+        <script type="text/plain" data-lang="html">
+          <div class="fila">
+            <div class="caja centro">center</div>
+            <div class="caja esquina">top left</div>
+            <div class="caja abajo">bottom</div>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .fila {
+            display: flex;
+            gap: 70px;
+            padding: 50px;
+          }
+
+          .caja {
+            width: 90px;
+            height: 90px;
+            background: #c8126f;
+            color: white;
+            transform: rotate(25deg);
+          }
+
+          .centro  { transform-origin: center; }
+          .esquina { transform-origin: top left; }
+          .abajo   { transform-origin: bottom; }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="tres-d">
+      <h2>Transformaciones 3D</h2>
+      <ul>
+        <li><code>perspective</code> (en el <strong>contenedor</strong>): distancia a la que «miramos». Menos píxeles = efecto más exagerado.</li>
+        <li><code>rotateX()</code>, <code>rotateY()</code>, <code>rotateZ()</code>: giros en cada eje.</li>
+        <li><code>transform-style: preserve-3d</code>: los hijos mantienen su posición en 3D.</li>
+        <li><code>backface-visibility: hidden</code>: oculta la cara de atrás de un elemento.</li>
+      </ul>
+      <p>Pasa el ratón por encima de la carta. (Usa una transición, que veremos en el tema siguiente).</p>
+      <div class="playground" data-altura="300">
+        <script type="text/plain" data-lang="html">
+          <div class="escena">
+            <div class="carta">
+              <div class="cara frente">¿Qué propiedad gira en 3D?</div>
+              <div class="cara dorso">rotateY() 🎉</div>
+            </div>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .escena {
+            width: 220px;
+            height: 220px;
+            margin: 20px auto;
+            perspective: 800px;
+          }
+
+          .carta {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+          }
+
+          .escena:hover .carta {
+            transform: rotateY(180deg);
+          }
+
+          .cara {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            border-radius: 16px;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            backface-visibility: hidden;
+          }
+
+          .frente { background: #c8126f; }
+          .dorso  { background: #a64b00; transform: rotateY(180deg); }
+        </script>
+      </div>
+      <div class="aviso aviso--maker">
+        <p>
+          <strong>Con CSS3 Maker:</strong> el generador de <em>Transform</em> tiene controles para
+          rotate, scale, skew y translate. Úsalo para ver qué número corresponde a cada movimiento.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--ejercicios" id="ejercicios">
+      <h2>Ejercicios</h2>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">1</span>
+          <h3>Rombo</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>Gira la <code>.caja</code> <strong>45 grados</strong> para que parezca un rombo.</p>
+        <div class="playground" data-ejercicio="tf-1" data-altura="220">
+          <script type="text/plain" data-lang="html">
+            <div class="caja"></div>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .caja {
+              width: 100px;
+              height: 100px;
+              margin: 50px;
+              background: #c8126f;
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            .caja {
+              width: 100px;
+              height: 100px;
+              margin: 50px;
+              background: #c8126f;
+              transform: rotate(45deg);
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">2</span>
+          <h3>Botón juguetón</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          Al pasar el ratón por encima del <code>.boton</code>, debe <strong>crecer a 1.2</strong> y
+          <strong>girar un poco</strong> (por ejemplo, -3deg). Las dos cosas en el mismo <code>transform</code>.
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p><code>.boton:hover { transform: scale(…) rotate(…); }</code></p>
+        </details>
+        <div class="playground" data-ejercicio="tf-2" data-altura="200">
+          <script type="text/plain" data-lang="html">
+            <button class="boton">¡Pásame el ratón!</button>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .boton {
+              margin: 50px;
+              padding: 14px 28px;
+              border: 0;
+              border-radius: 999px;
+              background: #c8126f;
+              color: white;
+              font-size: 1.1rem;
+              cursor: pointer;
+            }
+
+            /* Tu regla :hover aquí */
+          </script>
+          <script type="text/plain" data-solucion="css">
+            .boton {
+              margin: 50px;
+              padding: 14px 28px;
+              border: 0;
+              border-radius: 999px;
+              background: #c8126f;
+              color: white;
+              font-size: 1.1rem;
+              cursor: pointer;
+            }
+
+            .boton:hover {
+              transform: scale(1.2) rotate(-3deg);
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">3</span>
+          <h3>Centrado perfecto</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          El <code>.centro</code> ya tiene <code>top: 50%</code> y <code>left: 50%</code>, pero queda
+          descolocado porque se coloca su esquina superior izquierda. Corrígelo con <code>transform</code>
+          para que quede <strong>justo en el centro</strong> del escenario.
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>Los porcentajes de <code>translate</code> se calculan sobre el tamaño del propio elemento.</p>
+        </details>
+        <div class="playground" data-ejercicio="tf-3" data-altura="260">
+          <script type="text/plain" data-lang="html">
+            <div class="escenario">
+              <div class="centro">¡Al centro!</div>
+            </div>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .escenario {
+              position: relative;
+              height: 220px;
+              border: 2px dashed #c8126f;
+              border-radius: 12px;
+            }
+
+            .centro {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              padding: 16px 24px;
+              border-radius: 10px;
+              background: #c8126f;
+              color: white;
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            .escenario {
+              position: relative;
+              height: 220px;
+              border: 2px dashed #c8126f;
+              border-radius: 12px;
+            }
+
+            .centro {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              padding: 16px 24px;
+              border-radius: 10px;
+              background: #c8126f;
+              color: white;
+              transform: translate(-50%, -50%);
+            }
+          </script>
+        </div>
+      </article>
+    </section>
+
+    <nav class="paginacion" aria-label="Temas anterior y siguiente" data-paginacion></nav>
+  </main>
+
+  <footer class="pie">
+    Apuntes interactivos de Lenguaje de Marcas · Tema 4: Transformaciones
+  </footer>
+</body>
+</html>

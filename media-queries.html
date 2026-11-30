@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media queries · Apuntes CSS3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/sitio.js" defer></script>
+  <script src="js/comprobaciones.js" defer></script>
+  <script src="js/editor.js" defer></script>
+</head>
+<body data-tema="media-queries">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera-sitio">
+    <a class="marca" href="index.html"><span class="marca__logo" aria-hidden="true">{ }</span> Apuntes CSS3</a>
+    <nav class="navegacion" aria-label="Temas" data-navegacion></nav>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <header class="portada-tema">
+      <p class="portada-tema__numero">Tema 1</p>
+      <h1>Media queries</h1>
+      <p class="entradilla">
+        Una misma web se ve en un móvil, en una tablet y en un monitor enorme.
+        Las media queries aplican unos estilos u otros según el dispositivo:
+        así conseguimos un <strong>diseño adaptable</strong> (<em>responsive</em>).
+      </p>
+      <nav class="indice" aria-label="En esta página">
+        <ol>
+          <li><a href="#viewport">La etiqueta viewport</a></li>
+          <li><a href="#sintaxis">Sintaxis</a></li>
+          <li><a href="#puntos">Puntos de ruptura</a></li>
+          <li><a href="#mobile-first">Mobile first</a></li>
+          <li><a href="#otras">Otras condiciones</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <section class="seccion" id="viewport">
+      <h2>Antes de empezar: la etiqueta viewport</h2>
+      <p>
+        Sin esta línea en el <code>&lt;head&gt;</code>, el móvil «finge» ser una pantalla de
+        unos 980px y reduce la página entera. Resultado: las media queries no funcionan
+        como esperamos. <strong>Ponla siempre.</strong>
+      </p>
+      <pre class="codigo"><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+    </section>
+
+    <section class="seccion" id="sintaxis">
+      <h2>Sintaxis de una media query</h2>
+      <pre class="codigo"><code>@media screen and (min-width: 768px) {
+  /* Estas reglas solo se aplican si la condición se cumple */
+  body {
+    background: lightyellow;
+  }
+}</code></pre>
+      <ul>
+        <li><code>@media</code>: abre la consulta.</li>
+        <li><code>screen</code> (opcional): tipo de medio. Otros: <code>print</code> (al imprimir) o <code>all</code>.</li>
+        <li><code>and</code>: une condiciones. Todas deben cumplirse.</li>
+        <li><code>(min-width: 768px)</code>: «a partir de 768px de ancho». <code>max-width</code> significa «hasta».</li>
+        <li>Una coma funciona como «o»: <code>@media (max-width: 400px), print { … }</code></li>
+      </ul>
+
+      <p>
+        Usa los botones <strong>Móvil / Tablet / Escritorio</strong> de la vista previa para cambiar
+        su ancho. Arriba verás los píxeles exactos.
+      </p>
+      <div class="playground" data-anchos data-altura="260">
+        <script type="text/plain" data-lang="html">
+          <div class="medidor">
+            <p>Ahora mismo estás en…</p>
+            <p class="dispositivo"></p>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          body {
+            background: #ffe1d6;
+          }
+
+          .medidor {
+            font-size: 1.4rem;
+            text-align: center;
+          }
+
+          .dispositivo::after {
+            content: "📱 Móvil";
+            font-size: 2.5rem;
+            font-weight: bold;
+          }
+
+          /* A partir de 600px */
+          @media (min-width: 600px) {
+            body {
+              background: #d6f0ff;
+            }
+            .dispositivo::after {
+              content: "📟 Tablet";
+            }
+          }
+
+          /* A partir de 992px */
+          @media (min-width: 992px) {
+            body {
+              background: #dcf5d6;
+            }
+            .dispositivo::after {
+              content: "🖥️ Escritorio";
+            }
+          }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="puntos">
+      <h2>Puntos de ruptura (breakpoints)</h2>
+      <p>
+        Son los anchos en los que el diseño «se rompe» y cambia. No hay valores obligatorios:
+        lo ideal es ponerlos donde <em>tu</em> diseño empiece a verse mal. Como referencia,
+        estos son los de Bootstrap:
+      </p>
+      <div class="tabla-envoltorio">
+        <table class="tabla">
+          <thead>
+            <tr><th>Nombre</th><th>Media query</th><th>Dispositivo típico</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>(base)</td><td>sin media query</td><td>Móviles</td></tr>
+            <tr><td>sm</td><td><code>(min-width: 576px)</code></td><td>Móviles grandes</td></tr>
+            <tr><td>md</td><td><code>(min-width: 768px)</code></td><td>Tablets</td></tr>
+            <tr><td>lg</td><td><code>(min-width: 992px)</code></td><td>Portátiles</td></tr>
+            <tr><td>xl</td><td><code>(min-width: 1200px)</code></td><td>Escritorio</td></tr>
+            <tr><td>xxl</td><td><code>(min-width: 1400px)</code></td><td>Pantallas grandes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="seccion" id="mobile-first">
+      <h2>Mobile first: de lo pequeño a lo grande</h2>
+      <p>
+        Escribimos primero el CSS para móvil (sin media query) y después vamos
+        <strong>añadiendo</strong> cambios con <code>min-width</code> para pantallas más grandes.
+        Es la forma recomendada: el móvil carga menos estilos y el código queda más ordenado.
+      </p>
+      <div class="aviso aviso--idea">
+        <p>
+          <strong>Mobile first</strong> → <code>min-width</code> (de pequeño a grande).<br>
+          <strong>Desktop first</strong> → <code>max-width</code> (de grande a pequeño).<br>
+          Elige una y no las mezcles sin motivo.
+        </p>
+      </div>
+      <p>Prueba el ejemplo en los tres anchos: en móvil todo va en una columna; desde 768px aparece el lateral.</p>
+      <div class="playground" data-anchos data-altura="320">
+        <script type="text/plain" data-lang="html">
+          <div class="pagina">
+            <header class="cabecera">Cabecera</header>
+            <nav class="menu">Menú</nav>
+            <main class="principal">Contenido principal</main>
+            <aside class="lateral">Lateral</aside>
+            <footer class="pie">Pie</footer>
+          </div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          /* Móvil: una columna */
+          .pagina {
+            display: grid;
+            gap: 10px;
+          }
+
+          .pagina > * {
+            padding: 20px;
+            border-radius: 8px;
+            background: #ffe0f0;
+            text-align: center;
+          }
+
+          .principal {
+            min-height: 120px;
+          }
+
+          /* Tablet y más: dos columnas */
+          @media (min-width: 768px) {
+            .pagina {
+              grid-template-columns: 3fr 1fr;
+            }
+            .cabecera,
+            .menu,
+            .pie {
+              grid-column: 1 / -1;
+            }
+          }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="otras">
+      <h2>Otras condiciones útiles</h2>
+      <div class="tabla-envoltorio">
+        <table class="tabla">
+          <thead>
+            <tr><th>Condición</th><th>Se cumple cuando…</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>(orientation: landscape)</code></td><td>La pantalla está en horizontal (<code>portrait</code>: vertical).</td></tr>
+            <tr><td><code>(prefers-color-scheme: dark)</code></td><td>La persona usuaria tiene el modo oscuro activado.</td></tr>
+            <tr><td><code>(prefers-reduced-motion: reduce)</code></td><td>Ha pedido menos animaciones en su sistema (lo veremos en el tema 6).</td></tr>
+            <tr><td><code>(hover: hover)</code></td><td>El dispositivo tiene ratón (en pantallas táctiles no hay <em>hover</em> real).</td></tr>
+            <tr><td><code>print</code></td><td>Se está imprimiendo la página.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Este ejemplo cambia de colores si tu ordenador está en modo oscuro. ¡Pruébalo cambiando el modo del sistema!</p>
+      <div class="playground" data-altura="200">
+        <script type="text/plain" data-lang="html">
+          <div class="tarjeta">Me adapto a tu modo claro u oscuro 🌗</div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .tarjeta {
+            padding: 30px;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #1f1d2b;
+            border: 2px solid #c8126f;
+            font-size: 1.3rem;
+          }
+
+          @media (prefers-color-scheme: dark) {
+            .tarjeta {
+              background: #1f1d2b;
+              color: #f5f3ee;
+            }
+          }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion seccion--ejercicios" id="ejercicios">
+      <h2>Ejercicios</h2>
+      <p>Usa los botones de ancho de la vista previa para ver cómo responde tu código.</p>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">1</span>
+          <h3>Cambia el fondo en tablet</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          Añade una media query para que, <strong>a partir de 768px</strong>, el fondo de
+          <code>body</code> sea de otro color (el que quieras).
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>Usa <code>@media (min-width: 768px) { body { … } }</code>.</p>
+        </details>
+        <div class="playground" data-ejercicio="mq-1" data-anchos data-altura="220">
+          <script type="text/plain" data-lang="html">
+            <h1>Mi web adaptable</h1>
+            <p>Cambia el ancho de la vista previa para comprobar el resultado.</p>
+          </script>
+          <script type="text/plain" data-lang="css">
+            body {
+              background: #ffe1d6;
+            }
+
+            /* Escribe aquí tu media query */
+          </script>
+          <script type="text/plain" data-solucion="css">
+            body {
+              background: #ffe1d6;
+            }
+
+            @media (min-width: 768px) {
+              body {
+                background: #d6f0ff;
+              }
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">2</span>
+          <h3>Galería de 1, 2 y 3 columnas</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          Las tarjetas ya usan <code>display: grid</code>. Haz que haya <strong>1 columna en móvil</strong>,
+          <strong>2 columnas desde 600px</strong> y <strong>3 columnas desde 992px</strong>.
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>Dentro de cada media query cambia <code>grid-template-columns</code>. Por ejemplo: <code>repeat(2, 1fr)</code>.</p>
+        </details>
+        <div class="playground" data-ejercicio="mq-2" data-anchos data-altura="320">
+          <script type="text/plain" data-lang="html">
+            <div class="tarjetas">
+              <div class="tarjeta">1</div>
+              <div class="tarjeta">2</div>
+              <div class="tarjeta">3</div>
+              <div class="tarjeta">4</div>
+              <div class="tarjeta">5</div>
+              <div class="tarjeta">6</div>
+            </div>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .tarjetas {
+              display: grid;
+              gap: 12px;
+            }
+
+            .tarjeta {
+              padding: 30px;
+              border-radius: 10px;
+              background: #c8126f;
+              color: white;
+              font-size: 1.5rem;
+              text-align: center;
+            }
+
+            /* Añade aquí tus media queries */
+          </script>
+          <script type="text/plain" data-solucion="css">
+            .tarjetas {
+              display: grid;
+              gap: 12px;
+            }
+
+            .tarjeta {
+              padding: 30px;
+              border-radius: 10px;
+              background: #c8126f;
+              color: white;
+              font-size: 1.5rem;
+              text-align: center;
+            }
+
+            @media (min-width: 600px) {
+              .tarjetas {
+                grid-template-columns: repeat(2, 1fr);
+              }
+            }
+
+            @media (min-width: 992px) {
+              .tarjetas {
+                grid-template-columns: repeat(3, 1fr);
+              }
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">3</span>
+          <h3>Menú de móvil y de escritorio</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          En móvil se debe ver solo el botón <strong>☰</strong> (<code>.boton-menu</code>).
+          <strong>A partir de 600px</strong> se oculta el botón y aparece el menú
+          completo (<code>.menu-escritorio</code>).
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>Piensa en mobile first: oculta <code>.menu-escritorio</code> con <code>display: none</code> y, dentro de la media query, cambia los dos <code>display</code>.</p>
+        </details>
+        <div class="playground" data-ejercicio="mq-3" data-anchos data-altura="200">
+          <script type="text/plain" data-lang="html">
+            <header class="cabecera">
+              <strong>MiWeb</strong>
+              <button class="boton-menu">☰</button>
+              <nav class="menu-escritorio">
+                <a href="#">Inicio</a>
+                <a href="#">Cursos</a>
+                <a href="#">Contacto</a>
+              </nav>
+            </header>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .cabecera {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              padding: 12px 16px;
+              border-radius: 10px;
+              background: #c8126f;
+              color: white;
+            }
+
+            .boton-menu {
+              font-size: 1.5rem;
+            }
+
+            .menu-escritorio {
+              display: flex;
+              gap: 16px;
+            }
+
+            .menu-escritorio a {
+              color: white;
+            }
+
+            /* Tu código aquí */
+          </script>
+          <script type="text/plain" data-solucion="css">
+            .cabecera {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              padding: 12px 16px;
+              border-radius: 10px;
+              background: #c8126f;
+              color: white;
+            }
+
+            .boton-menu {
+              font-size: 1.5rem;
+            }
+
+            .menu-escritorio {
+              display: none;
+              gap: 16px;
+            }
+
+            .menu-escritorio a {
+              color: white;
+            }
+
+            @media (min-width: 600px) {
+              .boton-menu {
+                display: none;
+              }
+              .menu-escritorio {
+                display: flex;
+              }
+            }
+          </script>
+        </div>
+      </article>
+    </section>
+
+    <nav class="paginacion" aria-label="Temas anterior y siguiente" data-paginacion></nav>
+  </main>
+
+  <footer class="pie">
+    Apuntes interactivos de Lenguaje de Marcas · Tema 1: Media queries
+  </footer>
+</body>
+</html>

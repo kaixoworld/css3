@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animaciones · Apuntes CSS3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/sitio.js" defer></script>
+  <script src="js/comprobaciones.js" defer></script>
+  <script src="js/editor.js" defer></script>
+</head>
+<body data-tema="animaciones">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera-sitio">
+    <a class="marca" href="index.html"><span class="marca__logo" aria-hidden="true">{ }</span> Apuntes CSS3</a>
+    <nav class="navegacion" aria-label="Temas" data-navegacion></nav>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <header class="portada-tema">
+      <p class="portada-tema__numero">Tema 6</p>
+      <h1>Animaciones</h1>
+      <p class="entradilla">
+        Una transición va de A a B cuando algo cambia. Una animación puede tener
+        <strong>todos los pasos que quieras</strong>, empezar sola y repetirse. Se hace en dos
+        partes: definimos los fotogramas clave con <code>@keyframes</code> y los aplicamos
+        con <code>animation</code>.
+      </p>
+      <nav class="indice" aria-label="En esta página">
+        <ol>
+          <li><a href="#keyframes">@keyframes</a></li>
+          <li><a href="#propiedades">Propiedades</a></li>
+          <li><a href="#direccion">direction y fill-mode</a></li>
+          <li><a href="#pausar">Pausar</a></li>
+          <li><a href="#comparativa">Transición o animación</a></li>
+          <li><a href="#accesibilidad">Accesibilidad</a></li>
+          <li><a href="#ejercicios">Ejercicios</a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <section class="seccion" id="keyframes">
+      <h2>Paso 1: los fotogramas clave (@keyframes)</h2>
+      <pre class="codigo"><code>@keyframes nombre-que-elijas {
+  from { … }   /* igual que 0%   */
+  50%  { … }   /* a mitad        */
+  to   { … }   /* igual que 100% */
+}</code></pre>
+      <h2>Paso 2: aplicarla con animation</h2>
+      <pre class="codigo"><code>.elemento {
+  animation: nombre-que-elijas 2s ease-in-out infinite;
+}</code></pre>
+      <div class="playground" data-altura="260">
+        <script type="text/plain" data-lang="html">
+          <div class="semaforo"></div>
+          <div class="pelota"></div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          /* 1. Definimos los fotogramas */
+          @keyframes cambiar-color {
+            0%   { background: #2a9d4b; }
+            50%  { background: #f2b705; }
+            100% { background: #d62828; }
+          }
+
+          @keyframes botar {
+            from { transform: translateY(0); }
+            to   { transform: translateY(120px); }
+          }
+
+          /* 2. Los aplicamos */
+          .semaforo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            animation: cambiar-color 3s infinite;
+          }
+
+          .pelota {
+            position: absolute;
+            top: 20px;
+            left: 160px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #a64b00;
+            animation: botar 0.6s ease-in infinite alternate;
+          }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="propiedades">
+      <h2>Las propiedades de animation</h2>
+      <div class="tabla-envoltorio">
+        <table class="tabla">
+          <thead><tr><th>Propiedad</th><th>Qué indica</th><th>Valores típicos</th></tr></thead>
+          <tbody>
+            <tr><td><code>animation-name</code></td><td>Nombre de los @keyframes.</td><td><code>botar</code></td></tr>
+            <tr><td><code>animation-duration</code></td><td>Duración de <strong>una</strong> vuelta.</td><td><code>2s</code>, <code>500ms</code></td></tr>
+            <tr><td><code>animation-timing-function</code></td><td>Ritmo (igual que en transiciones).</td><td><code>ease</code>, <code>linear</code>, <code>steps(4)</code></td></tr>
+            <tr><td><code>animation-delay</code></td><td>Espera antes de empezar.</td><td><code>1s</code></td></tr>
+            <tr><td><code>animation-iteration-count</code></td><td>Cuántas veces se repite.</td><td><code>3</code>, <code>infinite</code></td></tr>
+            <tr><td><code>animation-direction</code></td><td>Sentido de cada vuelta.</td><td><code>normal</code>, <code>reverse</code>, <code>alternate</code></td></tr>
+            <tr><td><code>animation-fill-mode</code></td><td>Qué estilo se queda antes/después.</td><td><code>forwards</code>, <code>backwards</code>, <code>both</code></td></tr>
+            <tr><td><code>animation-play-state</code></td><td>En marcha o en pausa.</td><td><code>running</code>, <code>paused</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="aviso aviso--maker">
+        <p>
+          <strong>Con CSS3 Maker:</strong> el generador de <em>Animation</em> te deja crear los
+          fotogramas clave visualmente. Fíjate en que te da <strong>dos bloques</strong>: los
+          <code>@keyframes</code> y la línea <code>animation</code>. Necesitas los dos.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion" id="direccion">
+      <h2>direction y fill-mode</h2>
+      <ul>
+        <li><code>alternate</code>: va y vuelve (ida, vuelta, ida…). Perfecto para movimientos de vaivén.</li>
+        <li><code>forwards</code>: al terminar, el elemento <strong>se queda</strong> como en el último fotograma. Sin él, vuelve a su estilo original.</li>
+      </ul>
+      <p>Las tres cajas se mueven 3 veces. Observa cómo terminan. Pulsa «Reiniciar» para volver a verlo.</p>
+      <div class="playground" data-altura="260">
+        <script type="text/plain" data-lang="html">
+          <div class="caja normal">normal</div>
+          <div class="caja alterna">alternate</div>
+          <div class="caja queda">forwards</div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          @keyframes avanzar {
+            from { transform: translateX(0); background: #a64b00; }
+            to   { transform: translateX(200px); background: #d62878; }
+          }
+
+          .caja {
+            width: 110px;
+            margin: 14px 0;
+            padding: 10px;
+            border-radius: 8px;
+            background: #a64b00;
+            color: white;
+            animation: avanzar 1s ease-in-out 3;
+          }
+
+          .alterna { animation-direction: alternate; }
+          .queda   { animation-fill-mode: forwards; }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="pausar">
+      <h2>Pausar una animación</h2>
+      <p>Con <code>animation-play-state: paused</code> la animación se congela donde esté. Pasa el ratón por el molinillo.</p>
+      <div class="playground" data-altura="220">
+        <script type="text/plain" data-lang="html">
+          <div class="molinillo">✳️</div>
+        </script>
+        <script type="text/plain" data-lang="css">
+          @keyframes girar {
+            to { transform: rotate(360deg); }
+          }
+
+          .molinillo {
+            width: fit-content;
+            margin: 30px;
+            font-size: 6rem;
+            animation: girar 2s linear infinite;
+          }
+
+          .molinillo:hover {
+            animation-play-state: paused;
+          }
+        </script>
+      </div>
+    </section>
+
+    <section class="seccion" id="comparativa">
+      <h2>¿Transición o animación?</h2>
+      <div class="tabla-envoltorio">
+        <table class="tabla">
+          <thead><tr><th></th><th>Transición</th><th>Animación</th></tr></thead>
+          <tbody>
+            <tr><td>Cómo empieza</td><td>Cuando cambia un estilo (hover, focus, clase…)</td><td>Sola, al cargar (o al aplicar la clase)</td></tr>
+            <tr><td>Pasos</td><td>Dos: inicio y final</td><td>Todos los que quieras (0%, 25%, 50%…)</td></tr>
+            <tr><td>Repetición</td><td>No</td><td>Sí: <code>3</code>, <code>infinite</code>…</td></tr>
+            <tr><td>Úsala para…</td><td>Botones, menús, enlaces</td><td>Cargadores, avisos, decoración</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="seccion" id="accesibilidad">
+      <h2>Animaciones accesibles</h2>
+      <p>
+        A algunas personas el movimiento les provoca mareos, migrañas o les impide concentrarse.
+        Los sistemas operativos tienen la opción <em>reducir movimiento</em>, y desde CSS podemos
+        respetarla con una media query (¡enlaza con el tema 1!):
+      </p>
+      <pre class="codigo"><code>@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}</code></pre>
+      <div class="aviso aviso--a11y">
+        <p>
+          Además: evita los parpadeos rápidos (más de 3 por segundo pueden provocar crisis
+          epilépticas) y que nada importante dependa solo de una animación.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--ejercicios" id="ejercicios">
+      <h2>Ejercicios</h2>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">1</span>
+          <h3>Corazón que late</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          Crea unos <code>@keyframes</code> que agranden el corazón con <code>scale</code> y vuelvan
+          a su tamaño. Aplícalos al <code>.corazon</code> para que lata <strong>sin parar</strong>.
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p><code>0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); }</code></p>
+        </details>
+        <div class="playground" data-ejercicio="an-1" data-altura="220">
+          <script type="text/plain" data-lang="html">
+            <div class="corazon">❤️</div>
+          </script>
+          <script type="text/plain" data-lang="css">
+            /* 1. Crea aquí tus @keyframes */
+
+            .corazon {
+              width: fit-content;
+              margin: 40px auto;
+              font-size: 5rem;
+              /* 2. Aplica la animación */
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            @keyframes latir {
+              0%, 100% { transform: scale(1); }
+              50%      { transform: scale(1.3); }
+            }
+
+            .corazon {
+              width: fit-content;
+              margin: 40px auto;
+              font-size: 5rem;
+              animation: latir 1s ease-in-out infinite;
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">2</span>
+          <h3>Indicador de carga</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          Haz que el <code>.cargador</code> dé una <strong>vuelta completa cada 1s</strong>, a
+          <strong>velocidad constante</strong> y <strong>sin parar</strong>.
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>Gira hasta <code>rotate(360deg)</code>, con <code>linear</code> e <code>infinite</code>.</p>
+        </details>
+        <div class="playground" data-ejercicio="an-2" data-altura="200">
+          <script type="text/plain" data-lang="html">
+            <div class="cargador" role="img" aria-label="Cargando"></div>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .cargador {
+              width: 60px;
+              height: 60px;
+              margin: 50px auto;
+              border: 8px solid #ffe0f0;
+              border-top-color: #a64b00;
+              border-radius: 50%;
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            @keyframes girar {
+              to { transform: rotate(360deg); }
+            }
+
+            .cargador {
+              width: 60px;
+              height: 60px;
+              margin: 50px auto;
+              border: 8px solid #ffe0f0;
+              border-top-color: #a64b00;
+              border-radius: 50%;
+              animation: girar 1s linear infinite;
+            }
+          </script>
+        </div>
+      </article>
+
+      <article class="ejercicio">
+        <div class="ejercicio__cabecera">
+          <span class="ejercicio__numero">3</span>
+          <h3>Aviso que aparece</h3>
+          <span class="ejercicio__estado">✓ Completado</span>
+        </div>
+        <p>
+          El <code>.aviso</code> empieza invisible. Haz que <strong>espere 1s</strong>, aparezca
+          suavemente (de <code>opacity</code> 0 a 1) en <strong>0.8s</strong> y <strong>se quede visible</strong> al terminar.
+        </p>
+        <details class="pista">
+          <summary>Pista</summary>
+          <p>Necesitas <code>animation-delay</code> y <code>animation-fill-mode: forwards</code>. Pulsa «Reiniciar» o edita el código para volver a verlo.</p>
+        </details>
+        <div class="playground" data-ejercicio="an-3" data-altura="180">
+          <script type="text/plain" data-lang="html">
+            <p class="aviso">✅ ¡Tus cambios se han guardado!</p>
+          </script>
+          <script type="text/plain" data-lang="css">
+            .aviso {
+              margin: 40px auto;
+              padding: 16px;
+              border-radius: 10px;
+              background: #e2f5e8;
+              color: #1b7a3d;
+              text-align: center;
+              opacity: 0;
+            }
+          </script>
+          <script type="text/plain" data-solucion="css">
+            @keyframes aparecer {
+              from { opacity: 0; transform: translateY(10px); }
+              to   { opacity: 1; transform: translateY(0); }
+            }
+
+            .aviso {
+              margin: 40px auto;
+              padding: 16px;
+              border-radius: 10px;
+              background: #e2f5e8;
+              color: #1b7a3d;
+              text-align: center;
+              opacity: 0;
+              animation: aparecer 0.8s ease-out 1s forwards;
+            }
+          </script>
+        </div>
+      </article>
+    </section>
+
+    <nav class="paginacion" aria-label="Temas anterior y siguiente" data-paginacion></nav>
+  </main>
+
+  <footer class="pie">
+    Apuntes interactivos de Lenguaje de Marcas · Tema 6: Animaciones
+  </footer>
+</body>
+</html>

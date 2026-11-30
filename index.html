@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apuntes interactivos de CSS3 · Lenguaje de Marcas</title>
+  <meta name="description" content="Repaso interactivo de media queries, efectos de texto y cajas, transformaciones, transiciones y animaciones CSS3 con editor en vivo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/sitio.js" defer></script>
+  <script src="js/comprobaciones.js" defer></script>
+  <script src="js/editor.js" defer></script>
+</head>
+<body data-tema="portada">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera-sitio">
+    <a class="marca" href="index.html"><span class="marca__logo" aria-hidden="true">{ }</span> Apuntes CSS3</a>
+    <nav class="navegacion" aria-label="Temas" data-navegacion></nav>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <section class="hero">
+      <div>
+        <p class="portada-tema__numero">Lenguaje de Marcas · DAW</p>
+        <h1>Apuntes interactivos de <span>CSS3</span></h1>
+        <p class="entradilla">
+          Repasa media queries, efectos de texto y cajas, transformaciones, transiciones
+          y animaciones. Cada tema tiene una explicación breve, ejemplos que puedes
+          editar en vivo y ejercicios que se corrigen solos.
+        </p>
+      </div>
+      <div class="hero__muestra" aria-hidden="true">
+        <div class="hero__pieza">radius</div>
+        <div class="hero__pieza">shadow</div>
+        <div class="hero__pieza">rotate</div>
+        <div class="hero__pieza">gradient</div>
+        <div class="hero__pieza">Aa</div>
+        <div class="hero__pieza">@keyframes</div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="como-funciona">
+      <h2 id="como-funciona">Cómo funciona</h2>
+      <ol class="pasos">
+        <li><strong>Lee la explicación.</strong> Es corta a propósito: lo importante es practicar.</li>
+        <li><strong>Toca el código.</strong> Cambia valores en los ejemplos y mira el resultado al instante.</li>
+        <li><strong>Resuelve los ejercicios.</strong> Pulsa «Comprobar» y la web te dirá si está bien o qué falta.</li>
+      </ol>
+    </section>
+
+    <section class="seccion" aria-labelledby="temas">
+      <h2 id="temas">Temas</h2>
+      <p>Tu progreso se guarda en este navegador. Si cambias de ordenador, empezarás de cero.</p>
+      <ul class="lista-temas" data-lista-temas></ul>
+    </section>
+
+    <section class="seccion" aria-labelledby="prueba-editor">
+      <h2 id="prueba-editor">Prueba el editor</h2>
+      <p>
+        Arriba tienes las pestañas <strong>HTML</strong> y <strong>CSS</strong>. Cambia el color
+        o el texto y fíjate en el resultado de la derecha (o de abajo, en móvil).
+      </p>
+      <div class="playground" data-altura="220">
+        <script type="text/plain" data-lang="html">
+          <p class="saludo">¡Hola, clase de DAW! 👋</p>
+        </script>
+        <script type="text/plain" data-lang="css">
+          .saludo {
+            font-size: 2rem;
+            color: #c8126f;
+            text-align: center;
+          }
+        </script>
+      </div>
+
+      <h3>Atajos del editor</h3>
+      <ul>
+        <li><kbd>Tab</kbd> escribe dos espacios (sangría).</li>
+        <li><kbd>Esc</kbd> y después <kbd>Tab</kbd> sale del editor para seguir navegando con el teclado.</li>
+        <li><kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Z</kbd> deshace el último cambio.</li>
+        <li>En los ejercicios, tu código se guarda solo. «Reiniciar» lo devuelve al original.</li>
+      </ul>
+    </section>
+
+    <section class="seccion" aria-labelledby="css3maker">
+      <h2 id="css3maker">Trabajar con CSS3 Maker</h2>
+      <p>
+        <a href="https://www.css3maker.com/" target="_blank" rel="noopener">CSS3 Maker</a> es un
+        generador visual: eliges una propiedad (border-radius, box-shadow, gradientes,
+        transformaciones, transiciones, animaciones…), mueves los controles y te da el
+        código listo para copiar.
+      </p>
+      <ol>
+        <li>Abre CSS3 Maker y elige la propiedad en el menú.</li>
+        <li>Ajusta los valores hasta que te guste el resultado.</li>
+        <li>Copia el código y pégalo en el editor de estos apuntes, dentro de la regla CSS que toque.</li>
+        <li>Lee el código que has pegado: <strong>tienes que entender cada valor</strong>. En el examen no hay generador. 😉</li>
+      </ol>
+      <div class="aviso aviso--cuidado">
+        <p>
+          Algunos generadores añaden versiones con prefijos (<code>-webkit-</code>, <code>-moz-</code>,
+          <code>-o-</code>). Hoy casi ninguna de estas propiedades los necesita: puedes quedarte
+          solo con la línea sin prefijo.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Apuntes interactivos de Lenguaje de Marcas · Hechos para practicar sin miedo a romper nada.
+  </footer>
+</body>
+</html>
